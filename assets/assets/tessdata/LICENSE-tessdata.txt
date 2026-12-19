@@ -1,0 +1,5 @@
+tha.traineddata and eng.traineddata are from tesseract-ocr/tessdata_fast
+(https://github.com/tesseract-ocr/tessdata_fast).
+Copyright 1988-1995 Hewlett Packard Company, 2006-2022 Google Inc.
+Licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
