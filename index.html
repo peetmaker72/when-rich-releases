@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- When rich © 2026 Peetmaker. All rights reserved. Copying, modifying or re-publishing this app is not allowed. -->
+<html lang="th">
+<head>
+  <!-- When rich for iPhone: the Flutter web build, added to the Home
+       Screen from Safari. Android keeps the real app (APK). -->
+  <base href="/when-rich-releases/">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="When rich: money, wallets and investments. Your data stays on this phone.">
+  <meta name="theme-color" content="#FF5E7E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="When rich">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="author" content="Peetmaker">
+  <meta name="copyright" content="© 2026 Peetmaker. All rights reserved.">
+  <title>When rich</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #FBF6F2; overscroll-behavior: none; }
+    #wr-splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: linear-gradient(160deg, #FF9A5B, #FF5E7E);
+      font-family: -apple-system, system-ui, sans-serif; color: #fff;
+      transition: opacity .35s ease;
+    }
+    #wr-splash img { width: 96px; height: 96px; border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(44, 30, 58, .25); }
+    #wr-splash b { font-size: 22px; font-weight: 600; letter-spacing: .2px; }
+    #wr-splash small { opacity: .85; font-size: 13px; }
+    #wr-splash.gone { opacity: 0; pointer-events: none; }
+    #wr-install {
+      position: fixed; left: 12px; right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 10;
+      background: #fff; color: #2C1E3A; border-radius: 16px; padding: 16px;
+      box-shadow: 0 10px 30px rgba(44, 30, 58, .25);
+      font-family: -apple-system, system-ui, sans-serif; font-size: 15px; line-height: 1.45;
+    }
+    #wr-install b { display: block; font-size: 17px; margin-bottom: 6px; }
+    #wr-install ol { margin: 8px 0 0; padding-left: 22px; }
+    #wr-install .warn { margin-top: 8px; font-size: 13px; color: #9A5B00; }
+    #wr-install button { margin-top: 12px; width: 100%; border: 0; border-radius: 12px;
+      padding: 12px; font-size: 15px; background: #FF5E7E; color: #fff; }
+      #wr-toast {
+      position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px);
+      transform: translateX(-50%); z-index: 20; padding: 10px 18px;
+      border-radius: 999px; background: rgba(44, 30, 58, .92); color: #fff;
+      font: 500 14px -apple-system, system-ui, sans-serif;
+      transition: opacity .6s; pointer-events: none;
+    }
+    #wr-toast.gone { opacity: 0; }
+</style>
+  <script>
+    // iPhone Home Screen app: with the translucent status bar iOS reports
+    // the page height without the status bar (documentElement.clientHeight
+    // and visualViewport.height are short by the top inset) although the
+    // page fills the whole screen, so Flutter drew a band of empty page at
+    // the bottom. Add the missing part back before Flutter measures.
+    (function () {
+      try {
+        var ua = navigator.userAgent;
+        var ios = /iPhone|iPod|iPad/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var standalone = navigator.standalone === true ||
+          (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+        if (!ios || !standalone) return;
+        var de = document.documentElement;
+        var chDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight');
+        var cwDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth');
+        if (!chDesc || !chDesc.get) return;
+        function full() {
+          var w = cwDesc.get.call(de), sw = screen.width, sh = screen.height;
+          // Portrait if the page is as wide as the narrow screen side.
+          return Math.abs(w - Math.min(sw, sh)) < 2 ? Math.max(sw, sh) : Math.min(sw, sh);
+        }
+        function gap() {
+          var d = full() - chDesc.get.call(de);
+          return d > 0 && d <= 120 ? d : 0;
+        }
+        Object.defineProperty(de, 'clientHeight', {
+          configurable: true,
+          get: function () { return chDesc.get.call(this) + gap(); }
+        });
+        var vv = window.visualViewport;
+        var vhDesc = vv && Object.getOwnPropertyDescriptor(Object.getPrototypeOf(vv), 'height');
+        if (vhDesc && vhDesc.get) {
+          Object.defineProperty(vv, 'height', {
+            configurable: true,
+            get: function () {
+              return Math.min(vhDesc.get.call(this) + gap(), full());
+            }
+          });
+        }
+        de.style.height = '100vh';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="wr-splash">
+    <img src="icons/Icon-192.png" alt="">
+    <b>When rich</b>
+    <small id="wr-msg">กำลังเปิด…</small>
+  </div>
+  <script>
+    // Ask Safari to keep this app's data (the database lives in the
+    // browser's storage). Home Screen apps are kept anyway; this helps
+    // when it is used in a normal Safari tab.
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    // Offline: our own service worker caches the app (sw.js).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+      // New release → reload by itself. sw.js takes over as soon as a new
+      // build is cached (skipWaiting + claim); the page then reloads when
+      // that can't lose anything: within 4 s of opening / coming back with
+      // no tap yet, or after 20 s without a tap or key. Not while switched
+      // away: someone half-way through a form who checks the bank app
+      // came back to an empty page (team review).
+      // Checked on every open and every return to the app (a Home Screen
+      // app often resumes without loading the page again).
+      (function () {
+        var sw = navigator.serviceWorker;
+        var had = !!sw.controller, pending = false, reloading = false;
+        var shownAt = Date.now(), lastInput = 0;
+        function reload() {
+          if (reloading) return;
+          reloading = true;
+          try { sessionStorage.setItem('wr_updated', '1'); } catch (e) {}
+          location.reload();
+        }
+        function check() {
+          sw.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+        }
+        ['pointerdown', 'keydown'].forEach(function (t) {
+          window.addEventListener(t, function () { lastInput = Date.now(); }, true);
+        });
+        sw.addEventListener('controllerchange', function () {
+          if (!had) { had = true; return; } // first install, nothing to swap
+          if (document.visibilityState !== 'hidden' &&
+              Date.now() - shownAt < 4000 && lastInput < shownAt) reload();
+          else pending = true;
+        });
+        setInterval(function () {
+          if (pending && Date.now() - lastInput > 20000) reload();
+        }, 2000);
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState !== 'visible') return;
+          shownAt = Date.now();
+          if (pending && shownAt - lastInput > 20000) { reload(); return; }
+          check();
+        });
+      })();
+    }
+    // Hand the files loaded so far to sw.js for the offline cache.
+    function wrCacheLoaded() {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.ready.then(function (reg) {
+        var urls = performance.getEntriesByType('resource')
+          .map(function (e) { return e.name; })
+          .filter(function (u) { return u.indexOf(location.origin) === 0; });
+        if (reg.active) reg.active.postMessage({ cache: urls });
+      }).catch(function () {});
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      setTimeout(wrCacheLoaded, 3000);
+      setTimeout(wrCacheLoaded, 20000);
+    });
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('wr-splash');
+      if (!s) return;
+      s.classList.add('gone');
+      setTimeout(function () { s.remove(); }, 500);
+    });
+    // Opened in Safari (not from the Home Screen): explain how to add it.
+    // On iPhone, a Safari tab and the Home Screen app keep separate data,
+    // so this matters before anything is typed in.
+    (function () {
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var standalone = window.navigator.standalone === true ||
+          window.matchMedia('(display-mode: standalone)').matches;
+      var seen = false;
+      try { seen = localStorage.getItem('wr_install_seen') === '1'; } catch (e) {}
+      if (!ios || standalone || seen) return;
+      var th = /^th\b/i.test(navigator.language || '');
+      var d = document.createElement('div');
+      d.id = 'wr-install';
+      d.innerHTML = th
+        ? '<b>ติดตั้ง When rich บน iPhone</b>' +
+          '<ol><li>กดปุ่มแชร์ <span aria-hidden="true">⬆︎</span> ด้านล่างของ Safari</li>' +
+          '<li>เลือก <b style="display:inline;font-size:15px">เพิ่มไปยังหน้าจอโฮม</b></li>' +
+          '<li>เปิดแอปจากไอคอนบนหน้าจอโฮม</li></ol>' +
+          '<div class="warn">ข้อมูลที่จดในแท็บ Safari นี้จะไม่ไปอยู่ในแอปบนหน้าจอโฮม ติดตั้งก่อนแล้วค่อยเริ่มจด</div>' +
+          '<button type="button">เข้าใจแล้ว</button>'
+        : '<b>Install When rich on your iPhone</b>' +
+          '<ol><li>Tap the Share button <span aria-hidden="true">⬆︎</span> in Safari</li>' +
+          '<li>Choose <b style="display:inline;font-size:15px">Add to Home Screen</b></li>' +
+          '<li>Open the app from its Home Screen icon</li></ol>' +
+          '<div class="warn">What you type in this Safari tab does not move to the Home Screen app. Install first, then start.</div>' +
+          '<button type="button">Got it</button>';
+      d.querySelector('button').onclick = function () {
+        try { localStorage.setItem('wr_install_seen', '1'); } catch (e) {}
+        d.remove();
+      };
+      document.body.appendChild(d);
+    })();
+    if (!/^th\b/i.test(navigator.language || '')) {
+      document.getElementById('wr-msg').textContent = 'Opening…';
+    }
+    // Just reloaded for a new release: say so for a moment.
+    (function () {
+      var u = false;
+      try { u = sessionStorage.getItem('wr_updated') === '1'; sessionStorage.removeItem('wr_updated'); } catch (e) {}
+      if (!u) return;
+      window.addEventListener('flutter-first-frame', function () {
+        var t = document.createElement('div');
+        t.id = 'wr-toast';
+        t.textContent = /^th\b/i.test(navigator.language || '') ? 'อัปเดตเป็นรุ่นใหม่แล้ว' : 'Updated to the new version';
+        document.body.appendChild(t);
+        setTimeout(function () { t.classList.add('gone'); }, 2500);
+        setTimeout(function () { t.remove(); }, 3200);
+      });
+    })();
+  </script>
+  <script src="slip_ocr.js" defer></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

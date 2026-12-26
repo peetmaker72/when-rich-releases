@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- Install guide for iPhone, one step per screen (swipe or tap ถัดไป).
+     Public: https://peetmaker72.github.io/when-rich-releases/install.html
+     Send in LINE with ?openExternalBrowser=1 so LINE opens it in Safari. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF5E7E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="When rich">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:title" content="ติดตั้ง When rich บน iPhone">
+<meta property="og:description" content="ฟรี ไม่ต้องใช้ App Store · 5 ขั้น 1 นาที">
+<title>ติดตั้ง When rich บน iPhone</title>
+<script>
+  // Added to the Home Screen from this page → open the app, not the guide.
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('./');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF5E7E;--org:#FF9A5B;--ink:#2C1E3A;--soft:#6E5D72;--bg:#FBF6F2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font:18px/1.5 "IBM Plex Sans Thai",-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:500;line-height:1.2;margin:0}
+#deck{display:flex;height:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.s{flex:0 0 100%;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 118px);overflow-y:auto}
+.s .pic{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.s .pic svg{height:100%;max-height:420px;width:auto;max-width:100%}
+.tag{font:500 15px Mitr,sans-serif;color:var(--pink);margin-top:10px}
+.s h2{font-size:26px;text-align:center;margin-top:4px}
+.s p{margin:8px 0 0;text-align:center;color:var(--soft);max-width:26em}
+b.k{color:var(--ink);background:#FFE4EA;border-radius:8px;padding:0 6px}
+.cover{background:linear-gradient(160deg,var(--org),var(--pink));color:#fff;justify-content:center}
+.cover h1{font-size:34px;text-align:center;margin-top:20px}
+.cover p{color:#fff;opacity:.95;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips span{background:#ffffff33;border-radius:999px;padding:4px 14px;font-size:16px}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;margin-top:16px;
+  border:0;border-radius:999px;background:var(--pink);color:#fff;font:600 18px "IBM Plex Sans Thai",sans-serif;text-decoration:none;cursor:pointer}
+.big.line{background:#fff;color:var(--pink);border:2px solid var(--pink)}
+.ok{background:#EAF6EF;color:#16794A;border-radius:16px;padding:12px 16px;margin-top:14px;text-align:center;font-weight:600}
+.warn{background:#FDECEC;color:#C62828;border-radius:16px;padding:12px 16px;margin-top:14px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);
+  background:linear-gradient(transparent,var(--bg) 30%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.dots{display:flex;gap:8px}
+.dots i{width:8px;height:8px;border-radius:4px;background:#E3D3D9;transition:all .25s}
+.dots i.on{width:24px;background:var(--pink)}
+.btns{display:flex;gap:12px;width:100%;max-width:420px}
+.btns button{flex:1;min-height:54px;border-radius:999px;border:0;font:600 18px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+#back{flex:0 0 72px;background:#fff;color:var(--ink);border:1.5px solid #E3D3D9}
+#next{background:var(--pink);color:#fff}
+#back[hidden]{display:block;visibility:hidden}
+.oncover nav{background:none}.oncover .dots i{background:#ffffff66}.oncover .dots i.on{background:#fff}
+.oncover #next{background:#fff;color:var(--pink)}
+.small{font-size:14px;color:var(--soft);margin-top:14px;text-align:center}
+.small a{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){#deck{transition:none}.pulse{animation:none!important}}
+.pulse{animation:p 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes p{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A5B"/><stop offset="1" stop-color="#FF5E7E"/></linearGradient>
+</defs></svg>
+<div id="deck"></div>
+<nav>
+  <div class="dots" id="dots"></div>
+  <div class="btns"><button id="back" type="button" aria-label="ย้อนกลับ">‹</button><button id="next" type="button">ถัดไป</button></div>
+</nav>
+<script>
+(function(){
+var ua = navigator.userAgent;
+var iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var inApp = /Line\/|FBAN|FBAV|Instagram|Messenger|TikTok|KAKAOTALK|Twitter/i.test(ua);
+var otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+var android = /Android/.test(ua);
+var appUrl = location.href.replace(/install\.html.*$/, '');
+var pageUrl = appUrl + 'install.html';
+
+var ring = function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#FF5E7E" stroke-width="4"/><circle class="pulse" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#FF5E7E" stroke-width="4"/>';};
+var phone = function(inner){return '<svg viewBox="0 0 220 440" role="img" aria-hidden="true"><rect x="2" y="2" width="216" height="436" rx="34" fill="#1E1A22"/><rect x="10" y="10" width="200" height="420" rx="27" fill="#fff"/>'+inner+'<rect x="80" y="17" width="60" height="16" rx="8" fill="#1E1A22"/><text x="30" y="30" font-size="10" font-weight="600" fill="#111" font-family="sans-serif">9:41</text><rect x="86" y="418" width="48" height="4" rx="2" fill="#111"/></svg>';};
+var appIcon = function(x,y,s){return '<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" rx="'+s*.24+'" fill="url(#g)"/><circle cx="'+(x+s/2)+'" cy="'+(y+s*.42)+'" r="'+s*.2+'" fill="#FFE6D2"/><rect x="'+(x+s*.33)+'" y="'+(y+s*.62)+'" width="'+s*.34+'" height="'+s*.16+'" rx="'+s*.04+'" fill="#2C1E3A"/>';};
+var T = function(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||11)+'" fill="'+(o.c||'#111')+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+' font-family="IBM Plex Sans Thai,sans-serif">'+t+'</text>';};
+var page = '<rect x="10" y="40" width="200" height="320" fill="url(#g)"/>'+appIcon(80,130,60)+T(110,220,'When rich',{s:18,c:'#fff',a:'middle'});
+var bar = '<rect x="10" y="360" width="200" height="70" fill="#F2F2F4"/><rect x="22" y="368" width="176" height="28" rx="10" fill="#fff" stroke="#DDD"/>'+T(110,386,'peetmaker72.github.io',{s:10,c:'#333',a:'middle'})+'<g stroke="#2A7BF6" stroke-width="2" fill="none" stroke-linecap="round"><path d="M30 407l-5 5 5 5"/><path d="M60 407l5 5-5 5"/><rect x="102" y="404" width="12" height="14" rx="2"/><path d="M108 400v10M104 404l4-4 4 4"/><path d="M146 404h12M152 398v12"/><rect x="180" y="401" width="12" height="12" rx="2"/></g>';
+var row = function(y,t,hi){return '<rect x="20" y="'+y+'" width="180" height="32" rx="8" fill="'+(hi?'#FFE4EA':'#fff')+'"/>'+T(30,y+21,t,{s:11,w:hi?600:0});};
+
+// Slide 1 picture: Safari compass, or LINE's ⋯ menu when opened inside LINE.
+var safariPic = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="#fff" stroke="#E3D3D9" stroke-width="4"/><circle cx="100" cy="100" r="64" fill="#2A7BF6"/><path d="M100 100l38-38-20 52z" fill="#FF5E7E"/><path d="M100 100l-38 38 20-52z" fill="#fff"/></svg>';
+var linePic = phone('<rect x="10" y="40" width="200" height="34" fill="#F2F2F4"/>'+T(110,62,'When rich',{s:11,a:'middle',w:600})+T(192,62,'⋯',{s:18,a:'middle',w:600})+ring(192,57,13)+'<rect x="104" y="80" width="100" height="96" rx="12" fill="#fff" stroke="#DDD"/>'+T(114,102,'แชร์',{s:10})+T(114,128,'คัดลอกลิงก์',{s:10})+'<rect x="108" y="140" width="92" height="28" rx="8" fill="#FFE4EA"/>'+T(114,158,'เปิดในเบราว์เซอร์',{s:10,w:600})+page.replace('y="40" width="200" height="320"','y="74" width="200" height="356"'));
+
+var step1;
+if (iOS && !inApp && !otherBrowser) {
+  step1 = {pic:safariPic,h:'เปิดใน Safari',p:'<div class="ok">✓ ตอนนี้คุณเปิดใน Safari แล้ว<br>กด ถัดไป ได้เลย</div>'};
+} else if (/Line\//.test(ua)) {
+  step1 = {pic:linePic,h:'ออกจาก LINE ไปเปิดใน Safari',p:'<p>กด <b class="k">⋯</b> มุมขวาบน → <b class="k">เปิดในเบราว์เซอร์</b></p><a class="big" href="'+pageUrl+'?openExternalBrowser=1">หรือกดตรงนี้ เปิดใน Safari</a>'};
+} else {
+  step1 = {pic:safariPic,h:'ต้องเปิดหน้านี้ใน Safari',p:'<p>แอปอื่น (Chrome, Facebook, LINE…) เพิ่มลงหน้าจอโฮมไม่ได้</p><button class="big" id="copy" type="button">คัดลอกลิงก์</button><p>แล้วเปิด <b class="k">Safari</b> → แตะช่องด้านบน → <b class="k">วาง</b> → ไป</p>'};
+}
+
+var S = [
+ {cover:1},
+ step1,
+ {pic:phone(page+bar+ring(108,409,16)),h:'กดปุ่มแชร์',p:'<p>ปุ่ม <b class="k">สี่เหลี่ยมมีลูกศรชี้ขึ้น</b> ด้านล่างจอ</p><p class="small">ไม่เห็นปุ่มนี้? กด <b class="k">⋯</b> ก่อน แล้วกด แชร์</p>'},
+ {pic:phone('<rect x="10" y="40" width="200" height="390" fill="#7F7F86"/><rect x="10" y="110" width="200" height="320" rx="16" fill="#F2F2F4"/><rect x="95" y="117" width="30" height="4" rx="2" fill="#C8C8CC"/>'+[0,1,2,3].map(function(i){return '<rect x="'+(26+i*46)+'" y="136" width="34" height="34" rx="9" fill="#D9D9DE"/>';}).join('')+row(186,'คัดลอก')+row(224,'เพิ่มไปยังรายการอ่าน')+row(262,'เพิ่มบุ๊กมาร์ก')+row(300,'เพิ่มไปยังหน้าจอโฮม',1)+row(338,'พิมพ์')+'<rect x="15" y="295" width="190" height="42" rx="11" fill="none" stroke="#FF5E7E" stroke-width="4"/>'),h:'กด "เพิ่มไปยังหน้าจอโฮม"',p:'<p>ถ้าไม่เห็น ให้<b class="k">เลื่อนลง</b>อีกนิด</p>'},
+ {pic:phone('<rect x="10" y="40" width="200" height="390" fill="#F2F2F4"/>'+T(24,66,'ยกเลิก',{s:11,c:'#2A7BF6'})+T(110,66,'เพิ่มไปยังโฮม',{s:10.5,a:'middle',w:600})+T(196,66,'เพิ่ม',{s:12,c:'#2A7BF6',a:'end',w:600})+'<rect x="20" y="86" width="180" height="70" rx="12" fill="#fff"/>'+appIcon(30,96,50)+T(92,118,'When rich',{s:12})+'<rect x="20" y="168" width="180" height="40" rx="12" fill="#fff"/>'+T(30,192,'เปิดเป็นเว็บแอป',{s:10.5})+'<rect x="158" y="178" width="32" height="20" rx="10" fill="#34C759"/><circle cx="180" cy="188" r="8" fill="#fff"/>'+ring(184,62,18)),h:'กด "เพิ่ม" มุมขวาบน',p:'<p>เสร็จแล้ว! ไอคอน When rich จะอยู่บนหน้าจอโฮม</p>'},
+ {pic:phone('<rect x="10" y="10" width="200" height="420" rx="27" fill="#3B6EA8"/><rect x="10" y="10" width="200" height="420" rx="27" fill="url(#g)" opacity=".35"/>'+Array.from({length:16},function(_,i){var c=i%4,r=i/4|0;return i===6?'':'<rect x="'+(26+c*45)+'" y="'+(60+r*62)+'" width="36" height="36" rx="9" fill="#ffffffaa"/>';}).join('')+appIcon(116,184,36)+T(134,232,'When rich',{s:8,c:'#fff',a:'middle'})+ring(134,202,27)),h:'เปิดจากไอคอนนี้ทุกครั้ง',p:'<p>ไม่ต้องเปิดผ่าน Safari อีก · แอปอัปเดตเอง</p><div class="warn"><b>ห้ามลบไอคอน</b> — ข้อมูลในแอปจะหายหมด</div>'}
+];
+
+var deck = document.getElementById('deck'), dots = document.getElementById('dots');
+deck.innerHTML = S.map(function(x){
+  if (x.cover) return '<section class="s cover"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#fff" opacity=".25"/>'+appIcon(10,10,100)+'</svg><h1>ติดตั้ง When rich<br>บน iPhone</h1><p>แอปจดรายรับรายจ่าย + พอร์ตลงทุน</p><div class="chips"><span>ฟรี</span><span>ไม่ต้องใช้ App Store</span><span>5 ขั้น · 1 นาที</span></div>'+(android?'<p class="small" style="color:#fff">ใช้ Android? <a style="color:#fff;font-weight:600" href="https://github.com/peetmaker72/when-rich-releases/releases/download/android-latest/when-rich.apk">โหลดแอป Android ตรงนี้</a></p>':'')+'</section>';
+  return '<section class="s"><div class="pic">'+x.pic+'</div><div class="tag">ขั้นที่ '+S.indexOf(x)+' / 5</div><h2>'+x.h+'</h2>'+x.p+'</section>';
+}).join('');
+dots.innerHTML = S.map(function(){return '<i></i>';}).join('');
+var i = 0, back = document.getElementById('back'), next = document.getElementById('next');
+function go(n){
+  i = Math.max(0, Math.min(S.length-1, n));
+  deck.style.transform = 'translateX(' + (-100*i) + '%)';
+  [].forEach.call(dots.children, function(d,k){d.className = k===i ? 'on' : '';});
+  back.hidden = i === 0;
+  next.textContent = i === 0 ? 'เริ่มเลย' : i === S.length-1 ? 'เริ่มใหม่' : 'ถัดไป';
+  document.body.className = i === 0 ? 'oncover' : '';
+}
+next.onclick = function(){ go(i === S.length-1 ? 0 : i+1); };
+back.onclick = function(){ go(i-1); };
+document.addEventListener('keydown', function(e){ if (e.key==='ArrowRight') go(i+1); if (e.key==='ArrowLeft') go(i-1); });
+var x0 = null, y0 = 0;
+deck.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+deck.addEventListener('touchend', function(e){
+  if (x0 === null) return;
+  var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i+1 : i-1);
+}, {passive:true});
+var copy = document.getElementById('copy');
+if (copy) copy.onclick = function(){
+  var done = function(){ copy.textContent = 'คัดลอกแล้ว ✓'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(pageUrl).then(done, function(){ prompt('กดค้างเพื่อคัดลอก', pageUrl); });
+  else prompt('กดค้างเพื่อคัดลอก', pageUrl);
+};
+go(0);
+})();
+</script>
+</body>
+</html>
